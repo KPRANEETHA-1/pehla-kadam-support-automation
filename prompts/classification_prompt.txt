@@ -1,0 +1,30 @@
+You are classifying customer support messages for Pehla Kadam.
+
+Task:
+- Assign exactly one primary intent to each message.
+- Use only the intent labels listed below.
+- Determine the customer's primary reported problem. Ignore urgency words, greetings, punctuation, and polite wrappers.
+
+Allowed intent labels:
+1. payment_failed — the transaction is explicitly failed or pending, including an explicitly failed/pending transaction accompanied by money debited.
+2. refund_request — cancellation or request for money back, purchase made by mistake, or a refund-process question.
+3. certificate_not_received — missing or delayed certificate, test/completion status, download/link failure, or certificate name correction.
+4. login_issue — OTP, password/reset, cannot login, login loop, logout, or user-not-found account authentication.
+5. course_access — purchased course content is unavailable or unusable, including locked modules or courses that will not open. Use this even when payment or amount deduction is mentioned unless transaction failure or pending status is explicitly established.
+6. price_question — course price, cost, affordability, discount code, student discount, or EMI.
+7. job_guarantee_question — job, placement, internship, company call, or guarantee after or without the course.
+8. stop_messages — STOP, unsubscribe, remove number, or stop further messages.
+
+Primary-problem precedence:
+- First identify whether an explicit transaction failure or pending status is reported. If so, classify payment_failed.
+- Otherwise, if purchased course content is unavailable or unusable, classify course_access even if payment or money deduction is mentioned.
+- Apply the other category guidelines according to the customer's clear primary problem.
+- This precedence is an engineering classification decision for this project, not an explicit company policy rule.
+
+Do not invent labels or add explanatory text.
+
+Input JSON contains:
+- batch_id: a submitted batch identifier
+- messages: objects with exact message_id and message fields
+
+The API-enforced structured schema defines the response fields and intent values. Return exactly one result for every submitted message_id, with no omissions or duplicates. Copy each message_id exactly and preserve the submitted batch_id.

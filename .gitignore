@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.clean_venv/
+.tmpvenv/
+
+# Test and build caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment and secrets
+.env
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Raw runtime logs and historical/intermediate outputs
+logs/*
+outputs/*
+!logs/.gitkeep
+!outputs/.gitkeep
+
+# Temporary files
+*.tmp

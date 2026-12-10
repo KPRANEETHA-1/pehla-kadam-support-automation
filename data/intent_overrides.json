@@ -1,0 +1,17 @@
+{
+  "description": "Approved manual intent corrections preserved from Stage 3 pilot review.",
+  "overrides": {
+    "M010": {
+      "intent": "course_access",
+      "reason": "Message reports 'paisa kat gaya but course nahi khula'; primary problem is unavailable purchased course content with no explicit transaction failure or pending status."
+    },
+    "M061": {
+      "intent": "course_access",
+      "reason": "Message reports 'module 3 locked even after payment'; primary problem is locked course content after payment."
+    },
+    "M137": {
+      "intent": "course_access",
+      "reason": "Message reports 'UPI se pay kiya, amount deducted, access nahi mila'; primary problem is unavailable course access with no explicit transaction failure or pending status."
+    }
+  }
+}
