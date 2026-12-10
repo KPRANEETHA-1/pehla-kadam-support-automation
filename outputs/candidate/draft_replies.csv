@@ -1,0 +1,11 @@
+message_id,intent,draft_reply
+M018,payment_failed,"If your payment failed but money was debited, it will be automatically reversed within 5 to 7 working days. Please share your UPI transaction ID so we can check this for you."
+M012,refund_request,"Purchase ke 7 din ke andar aur 30% se kam course dekhne par full refund mil sakta hai; varna refund nahi hoga aur hum course switch offer kar sakte hain. Please batayein aapne kitna course dekha hai."
+M013,certificate_not_received,Certificates are issued within 24 hours after passing the final test. Please share your registered email ID and order details so we can assist you further.
+M039,login_issue,We are sorry you are facing login issues. Please share your registered email ID and phone number so we can check your account details.
+M061,course_access,"We are sorry the module is locked after payment. Please share your registered email ID and payment details so we can check the course-access issue."
+M001,price_question,"Pehla Kadam ke har course ka price Rs 249 hai (aur Data Analytics Pro Rs 1,499 ka hai). Filhal koi discount codes ya EMI available nahi hai."
+M002,job_guarantee_question,"We do not promise employment, jobs, placements, or internships. Our courses help you build practical skills, provide practice opportunities, and award a certificate upon completion."
+M004,stop_messages,Aapko successfully unsubscribed kar diya gaya hai.
+M085,payment_failed,"Please share your UPI transaction ID. An automatic reversal may occur within 5-7 working days only if the transaction failed and money was debited. Pending status alone does not confirm failure."
+M137,course_access,"Humein khed hai ki amount deduct hone ke baad bhi aapko course access nahi mila. Please apna UPI transaction ID aur registered email ID share karein. Agar transaction fail hua aur paisa debit hua hai, toh 5-7 working days mein auto-reversal ho sakta hai."

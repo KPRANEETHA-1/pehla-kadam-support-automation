@@ -42,3 +42,10 @@ Pehla Kadam is a Python and Gemini workflow that classifies 200 support messages
 ## Reproduction
 
 Set a valid API key in a local `.env` file, install dependencies, run pilot/full workflows or only offline tests, then finalize submission without API calls.
+
+## Acceptance rehearsal
+
+- The 200-message classification rehearsal succeeded across 19 batches and matched the approved classification output with zero differences.
+- Checkpoint recovery reused all 200 records and made zero additional classification API calls.
+- Live reply rehearsal exhausted validation retries on language and refund/course-switch requirements.
+- The final submission reused the 10 candidate replies that passed local policy and language validation; no failed live reply output was included.

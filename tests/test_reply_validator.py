@@ -216,3 +216,13 @@ def test_m137_requires_hinglish_and_acknowledges_access_and_conditional_reversal
     )
     validate_reply("M137", "course_access", "Hi, UPI se pay kiya, amount deducted, access nahi mila !!", hinglish_reply)
     assert word_count(hinglish_reply) < 60
+
+
+def test_acceptance_refund_fallback_is_explicit():
+    reply = "Purchase ke 7 din ke andar aur 30% se kam course dekhne par full refund mil sakta hai; varna refund nahi hoga aur hum course switch offer kar sakte hain."
+    validate_reply("M012", "refund_request", "Bhai refund process kya hai? 3 din pehle liya tha", reply)
+
+
+def test_manual_m018_remains_english_when_debited():
+    reply = "If your payment failed but money was debited, it will be automatically reversed within 5-7 working days. Please share your UPI transaction ID."
+    validate_reply("M018", "payment_failed", "payment failed but money debited from my account", reply)

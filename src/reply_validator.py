@@ -46,7 +46,7 @@ UPI_TXN_RE = re.compile(r"(?i)\bupi\b.*\btransaction\s+id\b|\btransaction\s+id\b
 
 SEVEN_DAYS_RE = re.compile(r"(?i)\b7\s*(?:days?|din)\b")
 THIRTY_PERCENT_RE = re.compile(r"(?i)\b30\s*(?:%|percent\b)")
-COURSE_SWITCH_RE = re.compile(r"(?i)\b(?:switch|course\s+badal|doosra\s+course|dusra\s+course)\b")
+COURSE_SWITCH_RE = re.compile(r"(?i)\b(?:switch|course\s+switch|course\s+badal|doosra\s+course|dusra\s+course|course\s+replacement)\b")
 NO_REFUND_RE = re.compile(
     r"(?i)(?:\bno\s+refund\b|\bnot\s+eligible\b|\botherwise\b|\brefund\s+nahi\b|\bvarna\b)"
 )

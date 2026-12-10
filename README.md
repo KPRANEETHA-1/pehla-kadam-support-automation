@@ -1,121 +1,163 @@
-# Pehla Kadam Support Inbox Automation
+# Pehla Kadam – Support Inbox Automation
 
-This project classifies 200 WhatsApp-style student support messages and drafts replies for 10 representative messages. It uses Python for data loading, batching, validation, retries, checkpoints and exports, and Gemini for language understanding and structured generation.
+A Python CLI system that classifies 200 WhatsApp-style student support messages into eight intents and generates draft replies for 10 representative messages using Gemini 3.5 Flash-Lite.
+
+## Objective
+
+Pehla Kadam needs consistent support triage and policy-based draft replies. This project demonstrates structured LLM classification, deterministic Python validation, checkpoint recovery, reply validation and Google Sheets-compatible export.
+
+## Main features
+
+- Loads 200 messages from `data/support_messages_200.csv`.
+- Assigns exactly one permitted intent per message.
+- Uses structured Gemini JSON responses plus independent Python validation.
+- Processes batches of 10 with bounded retries and resumable checkpoints.
+- Generates 10 policy-compliant draft replies only.
+- Exports `submission/final_output.csv` with exactly `message_id`, `intent`, and `draft_reply`.
+- Records API usage and estimates paid-tier processing cost.
 
 ## Architecture
 
-```text
-support_messages_200.csv + reply_policy.txt
-                    |
-                    v
-               Data Loader
-                    |
-                    v
-            Python Orchestrator
-                    |
-                    v
-             Gemini API
-                    |
-                    v
-        Structured JSON + Validation
-                    |
-                    v
-         Checkpoint / Retry Handling
-                    |
-                    v
-       10 Policy-Based Draft Replies
-                    |
-                    v
-      CSV Export + Cost Report
+```mermaid
+flowchart LR
+    A[Input CSV + Reply Policy] --> B[Python Data Loader]
+    B --> C[Batch Creator]
+    C --> D[Gemini 3.5 Flash-Lite]
+    D --> E[Structured JSON]
+    E --> F[Python Validation]
+    F --> G[Checkpoint and Retry Handling]
+    G --> H[Reply Generator]
+    H --> I[Reply Policy Validator]
+    I --> J[CSV Export and Cost Report]
 ```
 
-## Technology
+## Technology stack
 
 - Python
-- Official `google-genai` SDK
-- Pydantic structured output schemas
+- Google Gen AI Python SDK (`google-genai`)
+- Pydantic structured schemas
 - `python-dotenv`
 - `pytest`
 
-## Setup
+## Classification workflow
 
-Create an isolated environment and install dependencies:
+The classifier reads the original CSV, excludes already checkpointed pilot IDs during full runs, creates 10-message batches and sends the messages with the runtime classification prompt. Python validates batch IDs, exact ID coverage, duplicate/missing IDs, allowed intents and JSON structure. Valid batches are checkpointed before final CSV construction.
+
+## Reply-generation workflow
+
+Reply generation receives the 10 selected message IDs, their original text and existing intents. It uses the separate reply prompt and policy text, then validates word count, language, STOP formatting, prohibited promises, refund conditions, certificate timing, price restrictions, emojis and spreadsheet formula prefixes.
+
+## Intent categories
+
+- `payment_failed`
+- `refund_request`
+- `certificate_not_received`
+- `login_issue`
+- `course_access`
+- `price_question`
+- `job_guarantee_question`
+- `stop_messages`
+
+## Project structure
 
 ```text
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
+data/                 Original CSV and reply policy
+prompts/              Two runtime Gemini prompts
+src/                  CLI, classification, reply, validation and cost modules
+tests/                Offline unit and integration tests
+outputs/candidate/    Preserved candidate/provenance artifacts
+submission/           Canonical final CSV and cost report
+docs/                 Engineering and acceptance documentation
 ```
 
-Copy `.env.example` to `.env` and set:
+## Setup on Windows PowerShell
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Set `.env` values locally:
 
 ```text
 GEMINI_API_KEY=your_new_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Never commit `.env`. The previously exposed key must be revoked and replaced before use.
+Never commit `.env`. The previously exposed key must be revoked and replaced.
 
-## Commands
+## Working commands
 
-Run classification offline tests:
+Run all offline tests:
 
-```text
-python -m pytest tests/test_validator.py tests/test_reply_validator.py -q
-```
-
-Run the complete offline suite:
-
-```text
+```powershell
 python -m pytest -q
 ```
 
-Classification workflow:
+Run a pilot batch:
 
-```text
+```powershell
+python src/main.py --pilot
+```
+
+Run resumable full classification:
+
+```powershell
 python src/main.py --full --batch-id full-batch
 ```
 
-Generate 10 replies:
+Generate the 10 selected reply drafts:
 
-```text
+```powershell
 python src/reply_generator.py
 ```
 
-Create the final submission offline:
+Build the final submission offline:
 
-```text
+```powershell
 python src/finalize_submission.py --output-csv submission/final_output.csv --cost-report submission/cost_report.json
 ```
 
-The finalization command does not call Gemini or reprocess messages.
+Finalization does not call Gemini or reprocess messages.
 
 ## Runtime prompts
 
-- `prompts/classification_prompt.txt`: classification labels, primary-problem rules and JSON instructions.
-- `prompts/reply_generation_prompt.txt`: reply policy, language, word-count and JSON instructions.
+- `prompts/classification_prompt.txt`: classification rules and structured JSON instructions.
+- `prompts/reply_generation_prompt.txt`: policy and reply-format instructions.
 
-## Outputs
+## Final output
 
-- `submission/final_output.csv`: canonical 200-row Google Sheets-compatible CSV with exactly `message_id`, `intent`, `draft_reply`.
-- `submission/cost_report.json`: token usage, pricing assumptions and per-1,000-message estimate.
-- `outputs/`: preserved historical/intermediate artifacts, excluded from Git by default.
-- `logs/`: local runtime logs, excluded from Git.
+`submission/final_output.csv` contains exactly:
+
+```csv
+message_id,intent,draft_reply
+M001,price_question,Polite draft reply or blank
+```
+
+The submission has 200 rows, 200 unique IDs, 10 populated drafts and 190 blank draft cells.
 
 ## Google Sheets
 
-Import `submission/final_output.csv` using Google Sheets **File > Import > Upload**. The sheet is not created automatically by this repository. Use Viewer sharing unless edit access is explicitly authorised.
+The Google Sheet is available here:
+
+https://docs.google.com/spreadsheets/d/1KB9RW4Dv5hX73_BI5vgbw-i_j7kp1Xx2E5dx2966vIg/edit
+
+A manual alternative is **Google Sheets > File > Import > Upload** using `submission/final_output.csv`.
 
 ## Cost methodology
 
-The estimate extrapolates 14,090 input and 5,227 output tokens from a successful 184-record full run. Reply usage is scaled from 10 replies to 50 replies per 1,000 messages. At published Gemini 3.5 Flash-Lite Standard rates of $0.30 input and $2.50 output per 1M tokens, the estimate is approximately $0.106749347826 per 1,000 messages. This is not an exact historical bill; free-tier usage and unrecorded partial-run usage are separate limitations.
+The candidate cost report extrapolates the recorded successful full-run classification usage and assumes 50 reply generations per 1,000 messages. Gemini 3.5 Flash-Lite published Standard rates are $0.30 input and $2.50 output per 1M tokens. The estimate is approximately $0.106749347826 per 1,000 messages.
 
-## Known limitations
+This is a paid-tier estimate, not an exact historical bill. Free-tier calls may have incurred no paid charge, and incomplete partial-run usage is not invented.
 
-- No human-reviewed ground-truth set exists, so accuracy is not claimed.
-- Ambiguous payment/access cases use documented engineering precedence, not a policy rule.
-- The historical partial run has unrecorded successful-batch token usage.
-- Automated reply validation does not replace human review of tone or nuanced facts.
+## Limitations
+
+- Classification accuracy has no human-reviewed ground-truth comparison.
+- Automated reply validation does not replace final human tone review.
+- Live reply rehearsal exhausted validation retries in some attempts; the final submission reused previously validated candidate drafts.
+- This is a Python CLI application, not a deployed service or n8n workflow.
 
 ## AI assistance disclosure
 
-The project was developed with VS Code, GitHub Copilot and Antigravity assistance. Gemini is the runtime LLM used for classification and draft reply generation.
+The project used VS Code, GitHub Copilot and Antigravity assistance. Gemini is the runtime LLM for classification and reply generation.

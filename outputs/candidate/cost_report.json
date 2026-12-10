@@ -1,0 +1,102 @@
+{
+  "currency": "USD",
+  "model": "gemini-3.5-flash-lite",
+  "pricing_reference": "https://ai.google.dev/gemini-api/docs/pricing",
+  "pricing_tier": "standard",
+  "input_price_per_million_tokens": 0.3,
+  "output_price_per_million_tokens": 2.5,
+  "scope": "estimated Standard paid-tier cost per 1,000 messages",
+  "formula": "(classification usage scaled from 184 processed records + reply usage scaled from 10 to 50 replies) * standard token rates",
+  "classification_usage_recorded": {
+    "messages_processed": 184,
+    "prompt_tokens": 14090,
+    "output_tokens": 5227,
+    "total_tokens": 19317
+  },
+  "classification_per_1000_messages": {
+    "input_tokens": 76576.086957,
+    "output_tokens": 28407.608696
+  },
+  "reply_usage_recorded": {
+    "replies_generated": 10,
+    "prompt_tokens": 3455,
+    "output_tokens": 606,
+    "total_tokens": 4061
+  },
+  "reply_per_1000_messages_assumption": {
+    "reply_count": 50,
+    "input_tokens": 17275.0,
+    "output_tokens": 3030.0
+  },
+  "standard_paid_tier_equivalent_per_1000_messages": {
+    "input_tokens": 93851.086957,
+    "output_tokens": 31437.608696,
+    "input_cost_usd": 0.028155326087,
+    "output_cost_usd": 0.078594021739,
+    "estimated_total_cost_usd": 0.106749347826
+  },
+  "actual_free_tier_expenditure": {
+    "billed_cost_usd": 0.0,
+    "exact_historical_bill_known": false,
+    "note": "Project calls ran under Free Tier quota rules ($0.00 billed under free-tier limits); paid-tier equivalent is reported separately above and missing historical usage is never invented."
+  },
+  "pilot_usage_separate": {
+    "pilot_report": {
+      "prompt_tokens": 733,
+      "output_tokens": 323,
+      "total_tokens": 1056
+    },
+    "second_pilot_report": {
+      "prompt_tokens": 753,
+      "output_tokens": 321,
+      "total_tokens": 1074
+    }
+  },
+  "known_tracked_project_usage": {
+    "classification_and_pilots_prompt_tokens": 15576,
+    "classification_and_pilots_output_tokens": 5871,
+    "reply_generation_prompt_tokens": 3455,
+    "reply_generation_output_tokens": 606,
+    "known_prompt_tokens": 19031,
+    "known_output_tokens": 6477,
+    "known_total_tokens": 25508
+  },
+  "api_usage_ledger_summary": {
+    "ledger_present": false,
+    "path": "C:\\Users\\K Praneethanjanee\\Desktop\\beep_automation\\logs\\api_usage.jsonl",
+    "total_attempts": 0,
+    "successful_attempts": 0,
+    "failed_attempts": 0,
+    "attempts_with_missing_usage": 0,
+    "successful_tokens": {
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "failed_attempts_with_recorded_tokens": {
+      "count": 0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "by_stage": {}
+  },
+  "unrecorded_usage": {
+    "historical_first_incomplete_full_attempt": {
+      "successful_api_responses": 18,
+      "failed_api_attempts": 6,
+      "usage": null,
+      "note": "Successful batch responses in the partial attempt did not persist token usage to classification_report.json or the execution log, so their usage cannot be reconstructed without another API call."
+    }
+  },
+  "validation": {
+    "source_rows": 200,
+    "final_rows": 200,
+    "unique_message_ids": 200,
+    "populated_draft_replies": 10,
+    "blank_draft_replies": 190,
+    "invalid_intents": 0,
+    "formula_injection_violations": 0
+  },
+  "generated_at": "2026-12-10T06:49:42.251641+00:00"
+}

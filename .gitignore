@@ -1,10 +1,10 @@
 # Python
 __pycache__/
+**/__pycache__/
 *.py[cod]
 .venv/
+.venv*/
 venv/
-.clean_venv/
-.tmpvenv/
 
 # Test and build caches
 .pytest_cache/
@@ -13,6 +13,8 @@ htmlcov/
 
 # Environment and secrets
 .env
+.env.*
+!.env.example
 
 # Editor and OS files
 .vscode/
@@ -20,10 +22,12 @@ htmlcov/
 Thumbs.db
 
 # Raw runtime logs and historical/intermediate outputs
-logs/*
+logs/
 outputs/*
-!logs/.gitkeep
 !outputs/.gitkeep
+!outputs/candidate/
 
-# Temporary files
+# Temporary and rehearsal artifacts
+acceptance_rehearsal/
 *.tmp
+*.bak
